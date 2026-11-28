@@ -3,6 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <title></title>
     <script>
@@ -10,14 +13,14 @@
         let ctx;
         let score = 0;
         let prob = 0.99;
-        let basketX = 0;
+        let basketX = 300;
         let timerId = NaN;
         let back, basket, chick, egg1, egg2;
         let eggs = [];
 
         window.addEventListener("DOMContentLoaded", () => {
             ctx = document.getElementById("field").getContext("2d");
-            ctx.font = "32px 'Noto Sans JP'";
+            ctx.font = "550 32px Fredoka";
             back = document.getElementById("back");
             basket = document.getElementById("basket");
             chick = document.getElementById("chick");
@@ -25,6 +28,7 @@
             egg2 = document.getElementById("egg2");
 
             timerId = setInterval(tick, 25);
+
             field.onpointermove = (e) => {
                 basketX = e.offsetX / Math.min(window.innerHeight, window.innerWidth) * 600; //元々600x600だからx600して補正
             };
@@ -50,10 +54,13 @@
 
             eggs.forEach((e) => {
                 e.y += e.y * 0.05;
-                if (e.y < 50) {
-                    ctx.drawImage(chick, e.x, 10);
+                if (e.y < 72) {
+                    ctx.drawImage(chick, e.x - 16, 36);
                 } else if (e.y > 550){
                     clearInterval(timerId);
+                    ctx.lineWidth = 5;
+                    ctx.strokeStyle = "#ffffff";
+                    ctx.strokeText("GAME OVER", 200, 300);
                     ctx.fillText("GAME OVER", 200, 300);
                     ctx.drawImage(egg2, e.x, 500);
                 } else {
@@ -61,8 +68,11 @@
                 }
             });
 
-            ctx.fillStyle = "#030";
-            ctx.fillText("Score: " + score, 40, 80);
+            ctx.lineWidth = 5;
+            ctx.strokeStyle = "#ffffff";
+            ctx.strokeText("Score: " + score, 20, 32);
+            ctx.fillStyle = "#060";
+            ctx.fillText("Score: " + score, 20, 32);
         };
     </script>
 </head>
