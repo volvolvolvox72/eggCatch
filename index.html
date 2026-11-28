@@ -17,7 +17,7 @@
 
         window.addEventListener("DOMContentLoaded", () => {
             ctx = document.getElementById("field").getContext("2d");
-            ctx.font = "32px 'Times New Roman'";
+            ctx.font = "32px 'Noto Sans JP'";
             back = document.getElementById("back");
             basket = document.getElementById("basket");
             chick = document.getElementById("chick");
@@ -48,23 +48,21 @@
                 prob -= 0.001;
             };
 
-            ctx.fillStyle = "green";
-            ctx.fillText("Score: " + score, 400, 250);
-
             eggs.forEach((e) => {
                 e.y += e.y * 0.05;
                 if (e.y < 50) {
                     ctx.drawImage(chick, e.x, 10);
-                } else {
-                    ctx.drawImage(egg1, e.x, e.y)
-                }
-
-                if (e.y > 550){
+                } else if (e.y > 550){
                     clearInterval(timerId);
                     ctx.fillText("GAME OVER", 200, 300);
                     ctx.drawImage(egg2, e.x, 500);
+                } else {
+                    ctx.drawImage(egg1, e.x, e.y)
                 }
             });
+
+            ctx.fillStyle = "#030";
+            ctx.fillText("Score: " + score, 40, 80);
         };
     </script>
 </head>
