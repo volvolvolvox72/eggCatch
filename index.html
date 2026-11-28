@@ -26,7 +26,7 @@
 
             timerId = setInterval(tick, 25);
             field.onpointermove = (e) => {
-                basketX = e.offsetX;
+                basketX = e.offsetX / Math.min(window.innerHeight, window.innerWidth) * 600; //元々600x600だからx600して補正
             };
         });
 
