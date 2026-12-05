@@ -71,12 +71,6 @@
                 } else if (e.y > 550){
                     clearInterval(timerId);
                     isGameOver = 1;
-                    ctx.lineWidth = 5;
-                    ctx.strokeStyle = "#ffffff";
-                    ctx.strokeText("GAME OVER", 200, 250);
-                    ctx.fillText("GAME OVER", 200, 250);
-                    ctx.strokeText("Tap to try again!", 175, 300);
-                    ctx.fillText("Tap to try again!", 175, 300);
                     ctx.drawImage(egg2, e.x, 550);
                 } else {
                     ctx.drawImage(egg1, e.x, e.y)
@@ -88,6 +82,15 @@
             ctx.strokeText("Score: " + score, 20, 32);
             ctx.fillStyle = "#060";
             ctx.fillText("Score: " + score, 20, 32);
+
+            if (isGameOver) {
+                ctx.lineWidth = 5;
+                ctx.strokeStyle = "#ffffff";
+                ctx.strokeText("GAME OVER", 200, 250);
+                ctx.fillText("GAME OVER", 200, 250);
+                ctx.strokeText("Tap to try again!", 175, 300);
+                ctx.fillText("Tap to try again!", 175, 300);
+            }
         };
     </script>
 </head>
