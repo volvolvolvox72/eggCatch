@@ -51,7 +51,7 @@
             ctx.drawImage(basket, basketX -50, 500);
 
             if ( Math.random() > prob) {
-                eggs.push({ x: Math.random() * 500, y: 1});
+                eggs.push({ x: Math.random() * 500 + 20, y: 1});
             };
             let prev = eggs.length;
             eggs = eggs.filter((e) => {
