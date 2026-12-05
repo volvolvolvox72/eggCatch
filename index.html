@@ -11,6 +11,7 @@
     <script>
         "use strict";
         let ctx;
+        let isGameOver = 0;
         let score = 0;
         let prob = 0.99;
         let basketX = 300;
@@ -31,6 +32,17 @@
 
             field.onpointermove = (e) => {
                 basketX = e.offsetX / Math.min(window.innerHeight, window.innerWidth) * 600; //元々600x600だからx600して補正
+            };
+
+            field.onpointerdown = () => {
+                if (isGameOver) {
+                    isGameOver = 0;
+                    timerId = setInterval(tick, 25);
+                    score = 0;
+                    prob = 0.99;
+                    basketX = 300;
+                    eggs = [];
+                }
             };
         });
 
@@ -58,11 +70,14 @@
                     ctx.drawImage(chick, e.x - 16, 36);
                 } else if (e.y > 550){
                     clearInterval(timerId);
+                    isGameOver = 1;
                     ctx.lineWidth = 5;
                     ctx.strokeStyle = "#ffffff";
-                    ctx.strokeText("GAME OVER", 200, 300);
-                    ctx.fillText("GAME OVER", 200, 300);
-                    ctx.drawImage(egg2, e.x, 500);
+                    ctx.strokeText("GAME OVER", 200, 250);
+                    ctx.fillText("GAME OVER", 200, 250);
+                    ctx.strokeText("Tap to try again!", 175, 300);
+                    ctx.fillText("Tap to try again!", 175, 300);
+                    ctx.drawImage(egg2, e.x, 550);
                 } else {
                     ctx.drawImage(egg1, e.x, e.y)
                 }
